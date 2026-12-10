@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "phd-topic-modeling"
+authors:
+  - family-names: Becker
+    given-names: Luc
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Babysitting Algorithms? Exploring Managers' Sensemaking of Algorithmic Management through Strategic Gaming"
+  authors:
+    - family-names: Becker
+      given-names: Luc
+    - family-names: Wurm
+      given-names: Bastian
+  collection-title: "Proceedings of the European Conference on Information Systems (ECIS)"
+  year: 2025
