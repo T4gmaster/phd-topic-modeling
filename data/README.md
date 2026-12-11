@@ -4,7 +4,8 @@
 
 The study used posts scraped from the public forum of a strategy video game:
 1,190,981 posts in 49,919 threads, cleaned to 713,247, filtered to posts about
-the game's AI and automation; 3,114 posts entered the automation topic model.
+the game's AI and automation; 3,114 posts entered the automation topic model. The filtered sub-corpora date
+from 27 Sep 2024 (AI) and 28 Sep 2024 (automation), per their file names.
 Forum posts are user-generated content, so they are **not redistributed** –
 no posts, user names or quotes appear anywhere in this repository.
 

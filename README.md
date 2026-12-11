@@ -96,6 +96,7 @@ tests/                 unit tests + end-to-end sweep on synthetic data
 ## Scope and limits
 
 - **Proxy, not workplace data.** The corpus comes from the forum of a strategy game in which an in-game AI manages parts of the player's empire. Treating this as a lens on algorithmic management is a research design choice, argued in the paper – not a claim that games equal workplaces.
+- **When.** The analysis is from autumn 2024, published at ECIS 2025; this repository was assembled from the original notebooks in December 2026. Dates from the data file names and Colab session logs inside the notebooks: AI sub-corpus filtered on 27 Sep 2024, automation sub-corpus on 28 Sep 2024; HDBSCAN notebook run in late September 2024; k-means sweep run on 1 Oct 2024. The forum scrape itself predates these files; its exact date is not recorded in the notebooks.
 - **Exploration notebooks.** The notebooks are the original research runs (Google Colab). The figures come from the final sweep; an earlier results table with different values was removed to avoid confusion. Topic labels in the figures are machine-generated terms, not interpretations.
 - **No raw data.** Forum posts are user-generated content; the repo contains no posts, user names or quotes – only a schema and synthetic examples.
 - **Refactoring note.** Notebook 02 applies UMAP twice (BERTopic re-reduces already-reduced embeddings). `topic_pipeline/` uses a single reduction step, so its numbers will not match the notebook exactly.
