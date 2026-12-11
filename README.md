@@ -66,6 +66,32 @@ Coherence and diversity pull in opposite directions (more topics → more distin
 
 The published model (k = 51) sits on this front: fine-grained enough for qualitative coding, still coherent. Silhouette across the sweep: [figure](figures/silhouette_by_k.png).
 
+## What the exploration notebooks add
+
+The three original Colab notebooks differ in purpose, not in method:
+
+| Original notebook | What it is | Here |
+|---|---|---|
+| `BERT_AI_HDBSCAN` | Baseline on the AI sub-corpus: PCA + HDBSCAN, 35 configurations | [notebook 01](notebooks/01_baseline_bertopic_hdbscan.ipynb) |
+| `BERT_kmeans_v3` | The working notebook of the k-means study, with lab notes: UMAP settings tried between 29 Sep and 3 Oct 2024 (with and without author features, with and without stop words, without day and sentiment features), a PCA check, the k sweep, the 3-D export | [notebook 02](notebooks/02_feature_fusion_kmeans.ipynb) |
+| `BERTopic_kmeans_pauline` | An annotated hand-over copy of the previous one: same pipeline, explanatory comments, parameters generalised, no new results | not published separately |
+
+Author features were tried and dropped: the final feature block is text, time and sentiment (the author columns are commented out in the combination step).
+
+**Time shapes the fused space.** In the first three PCA components the posts line up by year, and the regular grid comes from the discrete month and weekday features. The time block (weight 0.8) is therefore a modelling decision with visible effect, not a detail.
+
+<p align="center">
+  <img src="figures/pca_3d_by_year.png" width="640" alt="3-D scatter of the first three PCA components of the fused features, coloured by year from 2015 (dark) to 2024 (yellow); the posts line up along a year gradient in a regular grid">
+</p>
+
+**Sentiment does not carve out regions.** Coloured by VADER compound sentiment (weight 0.3), positive and negative posts are interleaved along the same shape; unlike year, colour does not separate parts of the map.
+
+<p align="center">
+  <img src="figures/umap_3d_by_sentiment.png" width="640" alt="3-D UMAP point cloud coloured by compound sentiment from negative (purple) to positive (yellow); both colours appear throughout the cloud">
+</p>
+
+*Caveat:* this second figure is from an earlier run with 5 UMAP components and `min_dist` 0.0 (its title). The notebook cell is set to 100 components and 0.5, so re-running gives a different picture. The cell labelled "without PCA" also re-fits the first UMAP model on the same input; PCA is only a diagnostic in both, so the two UMAP figures are not a PCA comparison.
+
 ## Quickstart
 
 ```bash
